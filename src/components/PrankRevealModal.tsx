@@ -29,23 +29,17 @@ export function PrankRevealModal({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-h-[92vh] max-w-md overflow-y-auto border-2 border-gold bg-card p-0 shadow-2xl">
-        <div className="bg-hero px-6 py-4 text-center text-hero-foreground">
-          <DialogHeader className="items-center text-center sm:text-center">
-            <DialogTitle className="font-display text-2xl font-bold tracking-wide text-hero-gold sm:text-3xl">
-              YOU GOT PRANKED!
-            </DialogTitle>
-            <DialogDescription className="text-sm text-hero-foreground/85">
-              No Nu 15,000,000 today — look who actually won!
-            </DialogDescription>
-          </DialogHeader>
-        </div>
+        <DialogHeader className="sr-only">
+          <DialogTitle>Reward Reveal</DialogTitle>
+          <DialogDescription>Picture and words of wisdom</DialogDescription>
+        </DialogHeader>
 
-        <div className="p-5">
+        <div className="p-5 pt-10">
           <div className="overflow-hidden rounded-xl border-2 border-gold/60 bg-muted shadow-md">
             <img
               src={prankPersonAsset.url}
               alt="Prank reward reveal"
-              className="aspect-[3/4] max-h-[44vh] w-full object-cover object-top"
+              className="aspect-[3/4] max-h-[54vh] w-full object-cover object-top"
             />
           </div>
 
