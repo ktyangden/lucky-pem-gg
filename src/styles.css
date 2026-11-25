@@ -30,7 +30,8 @@
  */
 
 @theme inline {
-  --font-display: "Cinzel", Georgia, serif;
+  --font-display: "Outfit", "DM Sans", system-ui, sans-serif;
+  --font-script: "Kaushan Script", cursive;
   --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -80,52 +81,56 @@
   --color-hero-gold: var(--hero-gold);
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
+  --color-telegram: var(--telegram);
+  --color-telegram-foreground: var(--telegram-foreground);
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(0.985 0.011 82);
-  --foreground: oklch(0.205 0.035 22);
-  --card: oklch(0.996 0.006 84);
-  --card-foreground: oklch(0.205 0.035 22);
-  --popover: oklch(0.996 0.006 84);
-  --popover-foreground: oklch(0.205 0.035 22);
-  --primary: oklch(0.39 0.152 21);
-  --primary-foreground: oklch(0.985 0.012 85);
-  --secondary: oklch(0.948 0.025 80);
-  --secondary-foreground: oklch(0.32 0.11 22);
-  --muted: oklch(0.945 0.018 78);
-  --muted-foreground: oklch(0.47 0.032 32);
-  --accent: oklch(0.92 0.055 80);
-  --accent-foreground: oklch(0.28 0.1 22);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.885 0.032 76);
-  --input: oklch(0.885 0.032 76);
-  --ring: oklch(0.74 0.155 76);
-  --gold: oklch(0.79 0.165 80);
-  --gold-deep: oklch(0.66 0.155 68);
-  --gold-foreground: oklch(0.22 0.08 20);
-  --hero: oklch(0.24 0.11 19);
-  --hero-foreground: oklch(0.98 0.016 86);
-  --hero-gold: oklch(0.86 0.158 84);
-  --success: oklch(0.54 0.145 152);
-  --success-foreground: oklch(0.985 0.008 152);
+  --radius: 0.75rem;
+  --background: oklch(0.115 0.008 255);
+  --foreground: oklch(0.96 0.005 255);
+  --card: oklch(0.152 0.009 255);
+  --card-foreground: oklch(0.96 0.005 255);
+  --popover: oklch(0.152 0.009 255);
+  --popover-foreground: oklch(0.96 0.005 255);
+  --primary: oklch(0.845 0.175 88);
+  --primary-foreground: oklch(0.145 0.02 65);
+  --secondary: oklch(0.195 0.01 255);
+  --secondary-foreground: oklch(0.92 0.008 255);
+  --muted: oklch(0.205 0.01 255);
+  --muted-foreground: oklch(0.64 0.014 255);
+  --accent: oklch(0.22 0.012 255);
+  --accent-foreground: oklch(0.96 0.005 255);
+  --destructive: oklch(0.62 0.22 25);
+  --destructive-foreground: oklch(0.98 0.004 255);
+  --border: oklch(0.25 0.012 255);
+  --input: oklch(0.25 0.012 255);
+  --ring: oklch(0.845 0.175 88);
+  --gold: oklch(0.845 0.175 88);
+  --gold-deep: oklch(0.70 0.165 76);
+  --gold-foreground: oklch(0.145 0.02 65);
+  --hero: oklch(0.152 0.009 255);
+  --hero-foreground: oklch(0.96 0.005 255);
+  --hero-gold: oklch(0.90 0.16 92);
+  --success: oklch(0.69 0.165 154);
+  --success-foreground: oklch(0.14 0.03 154);
+  --telegram: oklch(0.69 0.155 232);
+  --telegram-foreground: oklch(0.98 0.005 232);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.975 0.014 82);
-  --sidebar-foreground: oklch(0.205 0.035 22);
-  --sidebar-primary: oklch(0.39 0.152 21);
-  --sidebar-primary-foreground: oklch(0.985 0.012 85);
-  --sidebar-accent: oklch(0.948 0.025 80);
-  --sidebar-accent-foreground: oklch(0.32 0.11 22);
-  --sidebar-border: oklch(0.885 0.032 76);
-  --sidebar-ring: oklch(0.74 0.155 76);
-  --shadow-gold: 0 12px 32px -8px color-mix(in oklab, var(--gold) 55%, transparent);
-  --gradient-gold: linear-gradient(135deg, var(--hero-gold) 0%, var(--gold) 50%, var(--gold-deep) 100%);
+  --sidebar: oklch(0.14 0.008 255);
+  --sidebar-foreground: oklch(0.96 0.005 255);
+  --sidebar-primary: oklch(0.845 0.175 88);
+  --sidebar-primary-foreground: oklch(0.145 0.02 65);
+  --sidebar-accent: oklch(0.2 0.01 255);
+  --sidebar-accent-foreground: oklch(0.96 0.005 255);
+  --sidebar-border: oklch(0.25 0.012 255);
+  --sidebar-ring: oklch(0.845 0.175 88);
+  --shadow-gold: 0 8px 28px -6px color-mix(in oklab, var(--gold) 48%, transparent);
+  --gradient-gold: linear-gradient(180deg, var(--hero-gold) 0%, var(--gold) 52%, var(--gold-deep) 100%);
 }
 
 .dark {
@@ -190,11 +195,39 @@
   transform: translateY(0);
 }
 
-.hero-scrim {
-  background: radial-gradient(
-    ellipse at center,
-    color-mix(in oklab, var(--hero) 74%, transparent) 0%,
-    color-mix(in oklab, var(--hero) 46%, transparent) 60%,
-    color-mix(in oklab, var(--hero) 78%, transparent) 100%
+.lucky-card-glow {
+  background:
+    radial-gradient(
+      ellipse 65% 45% at 18% 8%,
+      color-mix(in oklab, var(--gold) 13%, transparent) 0%,
+      transparent 72%
+    ),
+    var(--card);
+}
+
+.prize-gold-3d {
+  background-image: linear-gradient(180deg, var(--hero-gold) 10%, var(--gold) 52%, var(--gold-deep) 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 5px 0 color-mix(in oklab, var(--gold-deep) 45%, black))
+    drop-shadow(0 12px 28px color-mix(in oklab, var(--gold) 22%, transparent));
+}
+
+.winner-banner-glass {
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--success) 15%, var(--card)) 0%,
+    color-mix(in oklab, var(--success) 6%, var(--card)) 100%
   );
+  border-color: color-mix(in oklab, var(--success) 38%, transparent);
+}
+
+.warmup-highlight-card {
+  background: linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--gold) 11%, var(--card)) 0%,
+    color-mix(in oklab, var(--card) 96%, black) 100%
+  );
+  border-color: color-mix(in oklab, var(--gold) 28%, transparent);
 }

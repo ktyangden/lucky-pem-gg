@@ -1,39 +1,32 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { CheckCircle2, ShieldCheck, Sparkles, Trophy } from "lucide-react";
-import heroLotusBg from "@/assets/hero-lotus-bg.png";
+import {
+  ArrowLeftRight,
+  CheckCircle2,
+  HelpCircle,
+  Moon,
+  Send,
+  Sparkles,
+  TrendingUp,
+} from "lucide-react";
 import { ConfettiBurst } from "@/components/ConfettiBurst";
 import { PrankRevealModal } from "@/components/PrankRevealModal";
-import { Button } from "@/components/ui/button";
-
-const PRIZE_TIERS = [
-  { rank: "1st Prize Jackpot", amount: "Nu 15,000,000", winners: "1 Winner", matched: true },
-  { rank: "2nd Prize Jackpot", amount: "Nu 10,000,000", winners: "1 Winner", matched: false },
-  { rank: "3rd Prize Jackpot", amount: "Nu 5,000,000", winners: "1 Winner", matched: false },
-  { rank: "Consolation Prizes", amount: "Nu 100,000 each", winners: "200 Winners", matched: false },
-] as const;
-
-const POOL_FACTS = [
-  { label: "Total Prize Pool", value: "Nu 50,000,000" },
-  { label: "Pool Capacity", value: "50,000 Entries" },
-  { label: "Ticket Fee", value: "Nu 1,000" },
-  { label: "Commission", value: "0% (100% Paid Out)" },
-] as const;
+import { TicketButton, WarmupSidebar } from "@/components/WarmupSidebar";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Lucky Pem — Official National Day Prize Draw" },
+      { title: "Lucky Pem — Surprise Random Warm-Up Draw" },
       {
         name: "description",
         content:
-          "Congratulations! Your Lucky Pem National Day Pool A ticket is a verified winner. Claim your Nu 15,000,000 reward now.",
+          "Congratulations! You have won the Lucky Pem Surprise Random Warm-Up Draw picked from all registered DK accounts.",
       },
-      { property: "og:title", content: "Lucky Pem — Official National Day Prize Draw" },
+      { property: "og:title", content: "Lucky Pem — Surprise Random Warm-Up Draw" },
       {
         property: "og:description",
         content:
-          "Your Lucky Pem National Day Pool A ticket is a verified winner. Claim your reward via DK Bank.",
+          "You have won a surprise random warm-up draw picked from all registered DK accounts. Claim your reward now.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -42,38 +35,31 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-function LotusMark() {
+function CloudDragonWatermark() {
   return (
-    <svg viewBox="0 0 36 36" fill="none" className="h-8 w-8 shrink-0" aria-hidden="true">
+    <svg
+      viewBox="0 0 320 340"
+      fill="none"
+      aria-hidden="true"
+      className="pointer-events-none absolute -right-6 top-6 h-[340px] w-[300px] text-foreground/[0.06]"
+    >
       <path
-        d="M18 4C15.2 9.5 14 14.5 18 22C22 14.5 20.8 9.5 18 4Z"
-        fill="currentColor"
-        className="text-hero-gold"
+        d="M270 30C235 28 214 50 222 76C230 100 264 95 268 74C244 74 236 58 250 48C268 35 304 52 302 90C300 132 254 146 218 134C182 122 174 84 198 62C168 62 146 88 156 122C166 154 206 168 242 162C280 156 306 184 294 220C282 254 236 266 202 246C174 230 170 194 194 180C160 182 138 214 152 248C166 282 214 298 256 286C286 278 308 298 304 326"
+        stroke="currentColor"
+        strokeWidth="3.5"
+        strokeLinecap="round"
       />
       <path
-        d="M18 22C12 19 8.5 14 7 9C12 11 15.5 15 18 22Z"
-        fill="currentColor"
-        className="text-gold"
+        d="M140 54C116 54 102 74 112 94C122 114 150 110 152 92C132 92 126 78 138 70C152 62 178 76 174 104C170 132 136 144 110 132C86 120 82 92 98 76C74 82 58 106 68 134C78 162 114 176 148 170C180 164 204 188 194 218C184 246 144 256 116 238C92 222 92 194 114 184C84 188 66 216 78 246C92 278 136 292 176 280"
+        stroke="currentColor"
+        strokeWidth="2.5"
+        strokeLinecap="round"
       />
       <path
-        d="M18 22C24 19 27.5 14 29 9C24 11 20.5 15 18 22Z"
-        fill="currentColor"
-        className="text-gold"
-      />
-      <path
-        d="M18 23.5C11.5 24 6.5 21 4 17C8.5 18.2 13.2 20 18 23.5Z"
-        fill="currentColor"
-        className="text-gold-deep"
-      />
-      <path
-        d="M18 23.5C24.5 24 29.5 21 32 17C27.5 18.2 22.8 20 18 23.5Z"
-        fill="currentColor"
-        className="text-gold-deep"
-      />
-      <path
-        d="M11 27.5C14 25.8 22 25.8 25 27.5C22.2 29.6 13.8 29.6 11 27.5Z"
-        fill="currentColor"
-        className="text-hero-gold"
+        d="M236 116C252 106 276 112 280 128C262 126 250 134 244 146M212 206C230 198 256 206 260 222C242 218 230 226 222 238"
+        stroke="currentColor"
+        strokeWidth="3"
+        strokeLinecap="round"
       />
     </svg>
   );
@@ -82,6 +68,20 @@ function LotusMark() {
 function Index() {
   const [revealOpen, setRevealOpen] = useState(false);
   const [burstKey, setBurstKey] = useState(0);
+  const [secondsLeft, setSecondsLeft] = useState(21 * 86400 + 4 * 3600 + 49 * 60 + 6);
+
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setSecondsLeft((prev) => (prev > 0 ? prev - 1 : 0));
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  const days = Math.floor(secondsLeft / 86400);
+  const hours = Math.floor((secondsLeft % 86400) / 3600);
+  const minutes = Math.floor((secondsLeft % 3600) / 60);
+  const seconds = secondsLeft % 60;
+  const pad = (n: number) => String(n).padStart(2, "0");
 
   const handleClaimReward = () => {
     setBurstKey((prev) => prev + 1);
@@ -90,157 +90,223 @@ function Index() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <header className="sticky top-0 z-30 border-b border-gold/25 bg-hero/95 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3 sm:px-6">
-          <div className="flex items-center gap-2.5">
-            <LotusMark />
-            <div>
-              <p className="font-display text-lg font-bold leading-none tracking-wider text-hero-gold">
-                LUCKY PEM
-              </p>
-              <p className="mt-0.5 text-[11px] tracking-wide text-hero-foreground/75">
-                118th National Day Draw
-              </p>
-            </div>
+      <header className="sticky top-0 z-30 border-b border-border/60 bg-background/90 backdrop-blur-md">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
+          <div className="font-[family-name:var(--font-script)] text-lg leading-[1.05] text-gold">
+            <span className="block">Lucky</span>
+            <span className="block pl-2">Pem</span>
           </div>
 
-          <div className="flex items-center gap-2 text-xs font-medium text-hero-foreground/85">
-            <ShieldCheck className="h-4 w-4 text-hero-gold" />
-            <span className="hidden sm:inline">DK Bank &amp; MyBhutanApp</span>
-            <span className="sm:hidden">DK Bank</span>
+          <nav className="hidden items-center gap-7 text-sm font-medium text-foreground/85 md:flex">
+            <span className="cursor-default transition-colors hover:text-gold">Verify</span>
+            <span className="cursor-default transition-colors hover:text-gold">About</span>
+            <span className="cursor-default transition-colors hover:text-gold">Contact Us</span>
+          </nav>
+
+          <div className="flex items-center gap-2 sm:gap-2.5">
+            <div className="hidden items-center gap-2 rounded-full border border-border bg-card px-2.5 py-1 text-xs text-muted-foreground sm:flex">
+              <Moon className="h-3.5 w-3.5" />
+              <span className="h-3.5 w-px bg-border" />
+              <ArrowLeftRight className="h-3 w-3" />
+              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gold text-[10px] font-bold text-gold-foreground">
+                Nu
+              </span>
+            </div>
+
+            <button
+              type="button"
+              onClick={handleClaimReward}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-telegram px-3.5 py-1.5 text-xs font-semibold text-telegram-foreground transition-opacity hover:opacity-90 sm:px-4 sm:text-sm"
+            >
+              <Send className="h-3.5 w-3.5" />
+              Telegram
+            </button>
+
+            <button
+              type="button"
+              onClick={handleClaimReward}
+              className="btn-gold-claim cursor-pointer rounded-full px-4 py-1.5 text-xs font-bold sm:px-5 sm:text-sm"
+            >
+              Login
+            </button>
           </div>
         </div>
       </header>
 
-      <main>
-        <section className="relative overflow-hidden bg-hero text-hero-foreground">
-          <img
-            src={heroLotusBg}
-            alt=""
-            aria-hidden="true"
-            className="absolute inset-0 h-full w-full object-cover object-center opacity-90"
-          />
-          <div className="hero-scrim absolute inset-0" />
+      <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
+        <div className="grid items-start gap-6 lg:grid-cols-[1fr_360px]">
+          <section className="lucky-card-glow relative overflow-hidden rounded-2xl border border-border p-5 sm:p-8">
+            <CloudDragonWatermark />
 
-          <div className="relative mx-auto flex max-w-4xl flex-col items-center px-4 py-16 text-center sm:px-6 sm:py-24">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-hero-gold">
-              118th National Day Official Draw • Pool A
-            </p>
-
-            <h1 className="mt-4 font-display text-4xl font-extrabold leading-tight tracking-tight text-hero-foreground sm:text-6xl lg:text-7xl">
-              You Won{" "}
-              <span className="block text-hero-gold">Nu 15,000,000</span>
-            </h1>
-
-            <p className="mt-4 max-w-xl text-base text-hero-foreground/90 sm:text-lg">
-              1st Prize Jackpot winner for Ticket{" "}
-              <span className="font-semibold text-hero-gold">#LP-118-049271</span>. Your entry has
-              been verified for direct disbursement through DK Bank.
-            </p>
-
-            <div className="mt-8 flex flex-col items-center gap-3">
-              <Button
-                variant="gold"
-                size="lg"
-                onClick={handleClaimReward}
-                className="h-14 rounded-full px-10 text-base sm:text-lg"
-              >
-                <Sparkles className="h-5 w-5" />
-                Claim Reward
-              </Button>
-              <p className="flex items-center gap-1.5 text-xs text-hero-foreground/80">
-                <CheckCircle2 className="h-3.5 w-3.5 text-hero-gold" />
-                Verified Winning Entry • One Person, One Ticket
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <section className="border-b border-border bg-secondary/55">
-          <div className="mx-auto grid max-w-5xl grid-cols-2 gap-4 px-4 py-7 sm:grid-cols-4 sm:px-6">
-            {POOL_FACTS.map((fact) => (
-              <div key={fact.label} className="text-center">
-                <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                  {fact.label}
+            <div className="relative">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold/85">
+                  National Sweepstake • Surprise Warm-Up Draw
                 </p>
-                <p className="mt-1 font-display text-lg font-bold text-primary sm:text-xl">
-                  {fact.value}
-                </p>
+                <span className="inline-flex items-center gap-2 rounded-full border border-border bg-background/70 px-3 py-1 text-xs font-medium text-gold">
+                  <span className="h-2 w-2 rounded-full bg-success" />
+                  368 people active
+                </span>
               </div>
-            ))}
-          </div>
-        </section>
 
-        <section className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
-          <div className="flex flex-col items-start justify-between gap-2 sm:flex-row sm:items-end">
-            <div>
-              <h2 className="font-display text-2xl font-bold text-foreground sm:text-3xl">
-                Pool A Prize Distribution
-              </h2>
-              <p className="mt-1 text-sm text-muted-foreground">
-                100% of all Nu 1,000 entry fees are redistributed directly to National Day winners.
-              </p>
-            </div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-success px-3 py-1 text-xs font-semibold text-success-foreground">
-              <Trophy className="h-3.5 w-3.5" />
-              Draw Completed
-            </span>
-          </div>
+              <h1 className="mt-2.5 font-display text-2xl font-bold tracking-tight text-foreground sm:text-4xl">
+                You Won a Surprise Random Warm-Up Draw!
+              </h1>
 
-          <div className="mt-6 grid gap-3 sm:grid-cols-2">
-            {PRIZE_TIERS.map((tier) => (
-              <div
-                key={tier.rank}
-                className={
-                  tier.matched
-                    ? "rounded-xl border-2 border-gold bg-card p-5 shadow-md"
-                    : "rounded-xl border border-border bg-card p-5"
-                }
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <p className="text-sm font-semibold text-muted-foreground">{tier.rank}</p>
-                  {tier.matched ? (
-                    <span className="rounded-full bg-primary px-2.5 py-0.5 text-xs font-semibold text-primary-foreground">
-                      Your Ticket
-                    </span>
-                  ) : (
-                    <span className="text-xs text-muted-foreground">{tier.winners}</span>
-                  )}
+              <div className="mt-4 flex flex-wrap items-center gap-2.5 text-xs">
+                <span className="font-semibold uppercase tracking-widest text-muted-foreground">
+                  Surprise Prize
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary/80 px-3 py-1 text-muted-foreground">
+                  <TrendingUp className="h-3.5 w-3.5 text-gold" />
+                  Picked from all registered DK accounts
+                </span>
+              </div>
+
+              <div className="mt-3 flex items-baseline gap-2.5 sm:gap-3">
+                <span className="font-display text-2xl font-extrabold text-gold sm:text-4xl">
+                  Nu.
+                </span>
+                <span className="prize-gold-3d font-display text-5xl font-black leading-none tracking-tight sm:text-7xl">
+                  100,000
+                </span>
+              </div>
+
+              <div className="winner-banner-glass mt-6 flex flex-col justify-between gap-4 rounded-xl border p-4 sm:flex-row sm:items-center">
+                <div className="flex items-start gap-3">
+                  <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-success" />
+                  <div>
+                    <p className="text-sm font-semibold text-success sm:text-base">
+                      Surprise Random Warm-Up Winner Selected!
+                    </p>
+                    <p className="mt-0.5 text-xs text-foreground/85 sm:text-sm">
+                      You have won a surprise random warm-up draw picked from all registered{" "}
+                      <span className="font-semibold text-foreground">DK accounts</span>.
+                    </p>
+                  </div>
                 </div>
-                <p className="mt-2 font-display text-2xl font-bold text-primary">{tier.amount}</p>
-                {tier.matched && (
-                  <p className="mt-1 text-xs font-medium text-success">
-                    Ticket #LP-118-049271 • Ready to claim
-                  </p>
-                )}
-              </div>
-            ))}
-          </div>
 
-          <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-border pt-8 sm:flex-row">
-            <div>
-              <p className="font-semibold text-foreground">Ready to receive your jackpot?</p>
-              <p className="text-sm text-muted-foreground">
-                Disbursement is processed directly to your verified DK Bank account.
-              </p>
+                <TicketButton
+                  label="Claim Reward"
+                  highlighted
+                  onClick={handleClaimReward}
+                  className="w-full justify-between text-sm sm:w-auto"
+                />
+              </div>
+
+              <div className="mt-6">
+                <div className="flex items-center justify-between gap-2 text-xs sm:text-sm">
+                  <p className="text-muted-foreground">
+                    <span className="font-semibold text-foreground">2,036</span> of{" "}
+                    <span className="font-semibold text-foreground">5,000</span> entered
+                  </p>
+                  <div className="flex items-center gap-1.5" aria-hidden="true">
+                    <span className="h-2 w-2 rounded-full bg-success" />
+                    <span className="h-2 w-2 rounded-full bg-success" />
+                    <span className="h-2 w-2 rounded-full bg-gold" />
+                    <span className="h-2 w-2 rounded-full bg-border" />
+                    <span className="h-2 w-2 rounded-full bg-border" />
+                    <span className="h-2 w-2 rounded-full bg-border" />
+                  </div>
+                </div>
+                <div className="mt-2 h-2 overflow-hidden rounded-full bg-secondary">
+                  <div className="h-full w-[41%] rounded-full bg-gold" />
+                </div>
+                <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
+                  <p>
+                    Main Draw now <span className="font-semibold text-gold">Nu. 820,600</span> 1st
+                    prize · <span className="font-semibold text-foreground">62</span> winners
+                  </p>
+                  <p>
+                    <span className="font-semibold text-foreground">2,964 more</span> → Nu. 2M 1st
+                    prize
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-7">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                  Main Draw Entries Close In
+                </p>
+                <div className="mt-2.5 grid grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr] items-center rounded-xl border border-border bg-background/55 px-3 py-4 text-center sm:px-6 sm:py-5">
+                  <div>
+                    <p className="font-display text-2xl font-light tabular-nums text-foreground sm:text-4xl">
+                      {pad(days)}
+                    </p>
+                    <p className="mt-1 text-[10px] tracking-[0.15em] text-muted-foreground">DAYS</p>
+                  </div>
+                  <span className="text-xl text-muted-foreground/60">:</span>
+                  <div>
+                    <p className="font-display text-2xl font-light tabular-nums text-foreground sm:text-4xl">
+                      {pad(hours)}
+                    </p>
+                    <p className="mt-1 text-[10px] tracking-[0.15em] text-muted-foreground">
+                      HOURS
+                    </p>
+                  </div>
+                  <span className="text-xl text-muted-foreground/60">:</span>
+                  <div>
+                    <p className="font-display text-2xl font-light tabular-nums text-foreground sm:text-4xl">
+                      {pad(minutes)}
+                    </p>
+                    <p className="mt-1 text-[10px] tracking-[0.15em] text-muted-foreground">
+                      MINUTES
+                    </p>
+                  </div>
+                  <span className="text-xl text-muted-foreground/60">:</span>
+                  <div>
+                    <p className="font-display text-2xl font-light tabular-nums text-foreground sm:text-4xl">
+                      {pad(seconds)}
+                    </p>
+                    <p className="mt-1 text-[10px] tracking-[0.15em] text-muted-foreground">
+                      SECONDS
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                <div className="rounded-xl border border-border bg-background/50 p-4">
+                  <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-gold-deep">
+                    <span className="h-1.5 w-1.5 rounded-full bg-gold-deep" />
+                    Entries Close
+                  </p>
+                  <p className="mt-1.5 font-display text-base font-bold text-gold-deep">
+                    Wed 16 Dec
+                  </p>
+                  <p className="text-xs text-muted-foreground">8:30 PM</p>
+                </div>
+
+                <div className="rounded-xl border border-border bg-background/50 p-4">
+                  <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-gold">
+                    <span className="h-1.5 w-1.5 rounded-full bg-gold" />
+                    National Day Draw
+                  </p>
+                  <p className="mt-1.5 font-display text-base font-bold text-gold">Thu 17 Dec</p>
+                  <p className="text-xs text-muted-foreground">4:00 PM</p>
+                </div>
+              </div>
             </div>
-            <Button
-              variant="gold"
-              size="lg"
-              onClick={handleClaimReward}
-              className="w-full rounded-full px-8 sm:w-auto"
-            >
-              Claim Reward
-            </Button>
-          </div>
-        </section>
+          </section>
+
+          <WarmupSidebar onClaimReward={handleClaimReward} />
+        </div>
       </main>
 
-      <footer className="border-t border-border bg-secondary/40 py-6 text-center text-xs text-muted-foreground">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6">
-          Lucky Pem • 118th National Day Crowdsourced Prize Draw • Financial Partner: DK Bank
-        </div>
-      </footer>
+      <button
+        type="button"
+        onClick={handleClaimReward}
+        className="fixed bottom-4 right-4 z-30 inline-flex cursor-pointer items-center gap-2 rounded-full border border-border bg-card/95 px-3.5 py-2 text-xs font-semibold text-foreground shadow-lg backdrop-blur-sm transition-colors hover:border-gold/50"
+      >
+        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gold text-gold-foreground">
+          <HelpCircle className="h-3.5 w-3.5" />
+        </span>
+        How it works
+      </button>
+
+      <div className="sr-only" aria-hidden="true">
+        <Sparkles />
+      </div>
 
       <ConfettiBurst burstKey={burstKey} />
       <PrankRevealModal

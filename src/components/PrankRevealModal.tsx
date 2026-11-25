@@ -47,7 +47,7 @@ export function PrankRevealModal({
             <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
               Words of Wisdom
             </p>
-            <div className="mt-2 space-y-1 font-display text-base font-bold leading-snug text-primary sm:text-lg">
+            <div className="mt-2 space-y-1 font-display text-base font-bold leading-snug text-hero-gold sm:text-lg">
               {WORDS_OF_WISDOM.map((line) => (
                 <p key={line}>&ldquo;{line}&rdquo;</p>
               ))}
