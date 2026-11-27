@@ -12,6 +12,7 @@ import {
 import { ConfettiBurst } from "@/components/ConfettiBurst";
 import { PrankRevealModal } from "@/components/PrankRevealModal";
 import { TicketButton, WarmupSidebar } from "@/components/WarmupSidebar";
+import luckyPemMark from "@/assets/lucky-pem-mark.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -92,9 +93,19 @@ function Index() {
     <div className="min-h-screen bg-background text-foreground">
       <header className="sticky top-0 z-30 border-b border-border/60 bg-background/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
-          <div className="font-[family-name:var(--font-script)] text-lg leading-[1.05] text-gold">
-            <span className="block">Lucky</span>
-            <span className="block pl-2">Pem</span>
+          <div className="flex items-center gap-2.5">
+            <img
+              src={luckyPemMark.url}
+              alt="Lucky Pem"
+              width={36}
+              height={36}
+              loading="lazy"
+              className="h-9 w-9 shrink-0 rounded-lg border border-gold/25 object-cover"
+            />
+            <div className="font-[family-name:var(--font-script)] text-lg leading-[1.05] text-gold">
+              <span className="block">Lucky</span>
+              <span className="block pl-2">Pem</span>
+            </div>
           </div>
 
           <nav className="hidden items-center gap-7 text-sm font-medium text-foreground/85 md:flex">
