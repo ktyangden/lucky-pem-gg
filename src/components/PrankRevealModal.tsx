@@ -1,5 +1,4 @@
 import { PartyPopper } from "lucide-react";
-import prankPersonAsset from "@/assets/prank-person.jpeg.asset.json";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -8,6 +7,8 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+
+const RICKROLL_VIDEO_ID = "dQw4w9WgXcQ";
 
 const WORDS_OF_WISDOM = [
   "Dha gachi mo life dhi",
@@ -28,19 +29,23 @@ export function PrankRevealModal({
 }: PrankRevealModalProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[92vh] max-w-md overflow-y-auto border-2 border-gold bg-card p-0 shadow-2xl">
+      <DialogContent className="max-h-[92vh] max-w-lg overflow-y-auto border-2 border-gold bg-card p-0 shadow-2xl">
         <DialogHeader className="sr-only">
           <DialogTitle>Reward Reveal</DialogTitle>
-          <DialogDescription>Picture and words of wisdom</DialogDescription>
+          <DialogDescription>Your surprise reward</DialogDescription>
         </DialogHeader>
 
         <div className="p-5 pt-10">
-          <div className="overflow-hidden rounded-xl border-2 border-gold/60 bg-muted shadow-md">
-            <img
-              src={prankPersonAsset.url}
-              alt="Prank reward reveal"
-              className="aspect-[3/4] max-h-[54vh] w-full object-cover object-top"
-            />
+          <div className="overflow-hidden rounded-xl border-2 border-gold/60 bg-black shadow-md">
+            <div className="aspect-video w-full">
+              <iframe
+                title="Your surprise reward"
+                src={`https://www.youtube-nocookie.com/embed/${RICKROLL_VIDEO_ID}?autoplay=1&rel=0&playsinline=1`}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+                className="h-full w-full"
+              />
+            </div>
           </div>
 
           <blockquote className="mt-4 rounded-xl border border-gold/45 bg-secondary/70 px-4 py-3.5 text-center">
